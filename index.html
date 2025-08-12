@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>WhatsApp Bot Hosting</title>
+  <style>
+    body { font-family: Arial; text-align: center; margin-top: 50px; }
+    input, button { padding: 10px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Upload & Deploy WhatsApp Bot</h1>
+  <form id="uploadForm" enctype="multipart/form-data">
+    <input type="file" name="botFile" required><br>
+    <button type="submit">Deploy</button>
+  </form>
+  <p id="status"></p>
+
+  <script>
+    document.getElementById("uploadForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      let formData = new FormData(e.target);
+      document.getElementById("status").innerText = "Deploying...";
+      let res = await fetch("/deploy", { method: "POST", body: formData });
+      let text = await res.text();
+      document.getElementById("status").innerText = text;
+    });
+  </script>
+</body>
+</html>
